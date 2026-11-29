@@ -1,14 +1,17 @@
-# Scholaris Learning — Static Portable Build
+# ExamRevision — Static Education Platform
 
-Scholaris is a static education site with a separate browser-game arcade and no application backend. The application source remains in `index.html`; catalogue metadata, game launchers, and assets are generated as separate static files during the build. Browser data is stored locally in IndexedDB and localStorage.
+ExamRevision is a static education site with a separate browser-game arcade and no application backend. The application shell is branded ExamRevision; its site capture is used as the homepage, while practice and the other existing routes remain available. Browser data is stored locally in IndexedDB and localStorage.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Portable application source and UI. |
-| `examrevision-home.html` | Temporary, sanitized static capture used in the homepage iframe; remove the homepage switch to restore the original home. |
-| `manifest.json` | Seed catalogue for the built-in games. |
+| `index.html` | Lightweight ExamRevision application shell and UI. |
+| `examrevision-home.html` | Sanitized static ExamRevision homepage capture loaded by the site shell. |
+| `manifest.json` | Small seed catalogue for the built-in games. |
+| `games/bundled/manifest.json` | Metadata for the separately stored built-in game files. The arcade fetches this when its library opens. |
+| `games/bundled/assets/` | Individual compressed game documents and image thumbnails fetched on demand. |
+| `games/bundled/repairs.json` | Index of externalized repaired game documents. |
 | `build.mjs` | Builds `dist/`, imports the existing repository archive and pinned GitHub catalogues. |
 | `community-games-import.mjs`, `community-games.json` | Curated, licensed browser games from pinned GitHub commits, with size and static dependency checks. |
 | `seraph-import.mjs`, `seraph-import.json` | Pinned Seraph source import, lightweight filters, static dependency checks, and generated report. |
@@ -81,9 +84,13 @@ netlify deploy --dir=. --prod
 | Contact / enrollment forms | IndexedDB `contacts` / `enrollments` stores + audit log |
 | Vimeo lesson video | Same external embed (`player.vimeo.com/video/543156776`) — needs internet |
 
-## Temporary ExamRevision homepage
+## ExamRevision site
 
-The home route (`#/`) temporarily presents the supplied ExamRevision page capture inside Scholaris’ existing header and route shell. The source capture is kept as `examrevision-home.html` and copied into `dist/` during builds. To restore the previous Scholaris home, change `TEMPORARY_HOMEPAGE` in `index.html` from `"examrevision"` to `"scholaris"`; the original homepage renderer remains in place as `viewOriginalHome()`. Existing `#/subjects`, `#/references`, `#/practice`, and `#/pricing` routes remain available. The capture’s original login, subscription, and demo-booking services are not included; homepage actions are bridged to the corresponding local study routes or explain when an account/demo action is unavailable. Tracking, chat, payment, and unrelated third-party scripts were removed from the saved capture.
+The home route (`#/`) presents the supplied ExamRevision page capture inside the ExamRevision site shell. It is kept as `examrevision-home.html` and copied into `dist/` during builds. The earlier Scholaris homepage renderer remains in `viewOriginalHome()`; change `SITE_HOMEPAGE` in `index.html` to `"scholaris"` to switch to it. Existing `#/subjects`, `#/references`, `#/practice`, and `#/pricing` routes remain available. The capture’s original login, subscription, and demo-booking services are not included; homepage actions are bridged to supported local routes or explain when an account/demo action is unavailable. Tracking, chat, payment, and unrelated third-party scripts were removed from the saved capture.
+
+## Separated game files
+
+The 33 bundled games no longer live as large inline JSON/HTML/base64 payloads in `index.html`. The arcade fetches `games/bundled/manifest.json` when its library is opened, then fetches each game’s gzip-compressed HTML and thumbnail as separate same-origin files only when needed. `build.mjs` copies these assets into `dist/games/bundled/`. This keeps the initial app document lightweight while preserving the existing browser-game library.
 
 ## Features kept
 
