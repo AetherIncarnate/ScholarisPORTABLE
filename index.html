@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ExamRevision · Ireland’s education platform</title>
-<meta name="description" content="Ireland’s education platform for subjects, practice and independent learning resources.">
-<meta property="og:title" content="ExamRevision · Ireland’s education platform">
-<meta property="og:description" content="Ireland’s education platform for subjects, practice and independent learning resources.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230c1722'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='24' fill='%23e2cfa9' text-anchor='middle'%3EER%3C/text%3E%3C/svg%3E">
+<title>ExamRevision | Ireland's leading education platform</title>
+<meta name="description" content="Welcome to Exam Revision! Ace your exams with our comprehensive revision guides, practice tests, and expert tips. Get organized, boost your confidence, and prepare effectively for success.">
+<meta property="og:title" content="ExamRevision | Ireland's leading education platform">
+<meta property="og:description" content="Welcome to Exam Revision! Ace your exams with our comprehensive revision guides, practice tests, and expert tips. Get organized, boost your confidence, and prepare effectively for success.">
+<link rel="icon" type="image/x-icon" href="https://examrevision.ie/favicon.ico">
+<link rel="shortcut icon" href="https://examrevision.ie/favicon.ico">
+<link rel="apple-touch-icon" href="https://examrevision.ie/favicon.ico">
 <style>
 :root{
   --radius:.25rem;
@@ -473,11 +475,11 @@ body:not(.arcade-mode) .revision-checks li:before,body:not(.arcade-mode) .plan l
 @media(max-width:700px){body:not(.arcade-mode) .wrap,body:not(.arcade-mode) .header-inner{padding-left:16px;padding-right:16px}body:not(.arcade-mode) .revision-hero-grid{grid-template-columns:1fr;gap:28px;margin-top:32px}body:not(.arcade-mode) .revision-copy h1{font-size:40px;letter-spacing:0;line-height:1.1}body:not(.arcade-mode) .revision-home .subjects{grid-template-columns:1fr;gap:0}body:not(.arcade-mode) .school-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.arcade-mode) .credential-layout{grid-template-columns:1fr;gap:28px}body:not(.arcade-mode) .revision-actions{flex-wrap:wrap}body:not(.arcade-mode) .revision-actions .btn{flex:1 1 180px}body:not(.arcade-mode) .study-page,body:not(.arcade-mode) .access-page{padding-top:28px!important}body:not(.arcade-mode) .page-heading h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){body:not(.arcade-mode) *,body:not(.arcade-mode) *:before,body:not(.arcade-mode) *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-.examrevision-home-shell{width:100%;min-height:calc(100vh - 64px);margin:0;padding:0;background:#fff}
-#examrevision-home-frame{display:block;width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:480px;border:0;background:#fff}
-body.examrevision-home-active #site-footer{display:none!important}
-@media(max-width:900px){.examrevision-home-shell{min-height:calc(100vh - 64px)}#examrevision-home-frame{height:calc(100vh - 64px);height:calc(100dvh - 64px)}}
-@media(max-width:500px){#examrevision-home-frame{min-height:420px}}
+.examrevision-home-shell{width:100%;height:100vh;height:100dvh;min-height:100vh;margin:0;padding:0;background:#fff}
+#examrevision-home-frame{display:block;width:100%;height:100vh;height:100dvh;min-height:100vh;border:0;background:#fff}
+body.examrevision-home-active{overflow:hidden}
+body.examrevision-home-active .topbar,body.examrevision-home-active header.site,body.examrevision-home-active .skip-link,body.examrevision-home-active #site-footer,body.examrevision-home-active #banner-slot,body.examrevision-home-active #panic-slot{display:none!important}
+body.examrevision-home-active #app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
 </style>
 <!-- Embedded Manrope font license:
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -937,7 +939,7 @@ async function render(){
  document.body.classList.toggle('arcade-mode',arcadeVisible&&r==='/');document.body.classList.toggle('admin-mode',r==='/admin');document.body.classList.toggle("examrevision-home-active",SITE_HOMEPAGE==="examrevision"&&r==="/"&&!arcadeVisible);
  if(r!=='/')arcadeVisible=false;renderPanic();
  $$('#mainnav a').forEach(a=>{const active=a.getAttribute('href')==='#'+r;a.classList.toggle('active',active);active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('#mainnav').classList.remove('open');$('#hamburger').setAttribute('aria-expanded','false');
- document.title=r==='/practice'?'Practice · ExamRevision':r==='/pricing'?'Study access · ExamRevision':r==='/admin'?'Admin · ExamRevision':'ExamRevision · Ireland’s education platform';
+ document.title=r==='/practice'?'Practice · ExamRevision':r==='/pricing'?'Study access · ExamRevision':r==='/admin'?'Admin · ExamRevision':'ExamRevision | Ireland\'s leading education platform';
  try{
  if(r==='/practice')await viewPractice();else if(r==='/pricing')await viewPricing();else if(r==='/games'){history.replaceState(null,'','#/');await viewHome();showLogin()}
  else if(r==='/community')await viewCommunity();else if(r==='/admin')await viewAdmin();else if(arcadeVisible)await viewGames();else await viewHome();

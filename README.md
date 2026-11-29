@@ -1,13 +1,13 @@
 # ExamRevision — Static Education Platform
 
-ExamRevision is a static education site with a separate browser-game arcade and no application backend. The application shell is branded ExamRevision; its site capture is used as the homepage, while practice and the other existing routes remain available. Browser data is stored locally in IndexedDB and localStorage.
+ExamRevision is shown full-screen from the supplied complete page capture. The capture preserves ExamRevision’s layout, wording, navigation and favicon; the existing application shell is hidden on the home route, so it does not overlay the page.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Lightweight ExamRevision application shell and UI. |
-| `examrevision-home.html` | Sanitized static ExamRevision homepage capture loaded by the site shell. |
+| `index.html` | Existing application shell and route handler; presents the ExamRevision page full-screen on the home route. |
+| `examrevision-home.html` | Sanitized complete ExamRevision page capture copied to `dist/` as a standalone file and loaded by the home route. |
 | `manifest.json` | Small seed catalogue for the built-in games. |
 | `games/bundled/manifest.json` | Metadata for the separately stored built-in game files. The arcade fetches this when its library opens. |
 | `games/bundled/assets/` | Individual compressed game documents and image thumbnails fetched on demand. |
@@ -84,13 +84,14 @@ netlify deploy --dir=. --prod
 | Contact / enrollment forms | IndexedDB `contacts` / `enrollments` stores + audit log |
 | Vimeo lesson video | Same external embed (`player.vimeo.com/video/543156776`) — needs internet |
 
-## ExamRevision site
+## ExamRevision homepage
 
-The home route (`#/`) presents the supplied ExamRevision page capture inside the ExamRevision site shell. It is kept as `examrevision-home.html` and copied into `dist/` during builds. The earlier Scholaris homepage renderer remains in `viewOriginalHome()`; change `SITE_HOMEPAGE` in `index.html` to `"scholaris"` to switch to it. Existing `#/subjects`, `#/references`, `#/practice`, and `#/pricing` routes remain available. The capture’s original login, subscription, and demo-booking services are not included; homepage actions are bridged to supported local routes or explain when an account/demo action is unavailable. Tracking, chat, payment, and unrelated third-party scripts were removed from the saved capture.
+The `/` route loads the complete ExamRevision capture in a full-viewport iframe, with the previous app navigation and footer suppressed on that route so they do not change the page’s appearance. The capture restores its own navigation, keeps its original title, source wording and favicon, and uses a base URL for root-relative assets hosted by `examrevision.ie`. The build copies it to `dist/examrevision-home.html`. Tracking and exporter UI remain excluded from the sanitized capture.
 
-## Separated game files
+## Separated legacy game files
 
-The 33 bundled games no longer live as large inline JSON/HTML/base64 payloads in `index.html`. The arcade fetches `games/bundled/manifest.json` when its library is opened, then fetches each game’s gzip-compressed HTML and thumbnail as separate same-origin files only when needed. `build.mjs` copies these assets into `dist/games/bundled/`. This keeps the initial app document lightweight while preserving the existing browser-game library.
+The former application’s 33 bundled games are stored outside the app HTML in `games/bundled/`; their metadata and compressed game documents are separate files. The build copies the assets to `dist/games/bundled/` rather than inlining their payloads into `index.html`.
+
 
 ## Features kept
 
