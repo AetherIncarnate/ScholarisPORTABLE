@@ -7,6 +7,7 @@ const root=path.resolve(import.meta.dirname,'..');
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const capture=fs.readFileSync(path.join(root,'examrevision-home.html'),'utf8');
 const build=fs.readFileSync(path.join(root,'build.mjs'),'utf8');
+const vercel=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
 
 test('ExamRevision capture is a visible full-screen homepage with matching browser branding',()=>{
   assert.match(index,/<title>ExamRevision \| Ireland's leading education platform<\/title>/);
@@ -20,4 +21,7 @@ test('ExamRevision capture is a visible full-screen homepage with matching brows
   assert.match(capture,/id="er-app-navbar"/);
   assert.doesNotMatch(capture,/#er-app-navbar\s*\{[^}]*display:\s*none/i);
   assert.match(build,/copyFile\('examrevision-home\.html','dist\/examrevision-home\.html'\)/);
+  const rewrite=new RegExp(`^${vercel.rewrites[0].source}$`);
+  assert.equal(rewrite.test('/examrevision-home.html'),false,'the capture file must bypass the app-shell rewrite');
+  assert.equal(rewrite.test('/examrevision-home'),false,'the clean-URL capture path must bypass the app-shell rewrite');
 });
