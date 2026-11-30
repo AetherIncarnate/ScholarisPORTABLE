@@ -41,7 +41,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!examrevision-home\\.html$|library/|games/|storage/|images/|seraphim/|apps/).*)",
+      "source": "/((?!examrevision-home\\.html$|examrevision-home$|library/|games/|storage/|images/|seraphim/|apps/).*)",
       "destination": "/index.html"
     }
   ],
