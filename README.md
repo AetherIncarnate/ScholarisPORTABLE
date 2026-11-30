@@ -1,13 +1,12 @@
-# ExamRevision — Static Education Platform
+# Scholaris Learning — Static Portable Build
 
-ExamRevision is shown full-screen from the supplied complete page capture. The capture preserves ExamRevision’s layout, wording, navigation and favicon; the existing application shell is hidden on the home route, so it does not overlay the page.
+Scholaris is a static education site with a separate browser-game arcade and no application backend. The original Scholaris application shell and homepage are restored; catalogue metadata, launchers, and game assets remain separate static files. Browser data is stored locally in IndexedDB and localStorage.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Existing application shell and route handler; presents the ExamRevision page full-screen on the home route. |
-| `examrevision-home.html` | Sanitized complete ExamRevision page capture copied to `dist/` as a standalone file and loaded by the home route. |
+| `index.html` | Scholaris application shell, homepage, and route handler. |
 | `manifest.json` | Small seed catalogue for the built-in games. |
 | `games/bundled/manifest.json` | Metadata for the separately stored built-in game files. The arcade fetches this when its library opens. |
 | `games/bundled/assets/` | Individual compressed game documents and image thumbnails fetched on demand. |
@@ -84,9 +83,9 @@ netlify deploy --dir=. --prod
 | Contact / enrollment forms | IndexedDB `contacts` / `enrollments` stores + audit log |
 | Vimeo lesson video | Same external embed (`player.vimeo.com/video/543156776`) — needs internet |
 
-## ExamRevision homepage
+## Scholaris homepage
 
-The `/` route loads the complete ExamRevision capture in a full-viewport iframe, with the previous app navigation and footer suppressed on that route so they do not change the page’s appearance. The capture restores its own navigation, keeps its original title, source wording and favicon, and uses a base URL for root-relative assets hosted by `examrevision.ie`. The build copies it to `dist/examrevision-home.html`. Tracking and exporter UI remain excluded from the sanitized capture.
+The `/` route renders Scholaris’ original learning-library homepage directly from the app. Its subject and reference sections remain available from the main navigation.
 
 ## Separated legacy game files
 
